@@ -1,0 +1,11 @@
+/*
+!/lib/
+!/example/
+!/pubspec.yaml
+!/LICENSE
+!/CHANGELOG.md
+!/README.md
+**/.dart_tool/
+**/build/
+**/pubspec.lock
+**/.DS_Store

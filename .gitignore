@@ -1,0 +1,16 @@
+.build/
+.dart_tool/
+.packages
+build/
+doc/api/
+coverage/
+.pub/
+.pub-cache/
+/pubspec.lock
+__pycache__/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem

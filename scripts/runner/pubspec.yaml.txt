@@ -1,0 +1,8 @@
+name: avatcado_consumer
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  avatcado:
+    path: ../avatcado
+  http: ^1.7.0

@@ -1,0 +1,257 @@
+avatcado | library
+avatcado.ApiModel | ApiModel class abstract base
+avatcado.ApiModel.toJson | JsonMap toJson()
+avatcado.ApiResponse | ApiResponse<T, M extends ApiModel> class final
+avatcado.ApiResponse.data | T data final
+avatcado.ApiResponse.meta | M meta final
+avatcado.ApiResponse.rateLimit | RateLimit rateLimit final
+avatcado.ApiResponse.status | int status final
+avatcado.Attempt | Attempt class final
+avatcado.Attempt.code | String? code final
+avatcado.Attempt.elapsed | Duration elapsed final
+avatcado.Attempt.number | int number final
+avatcado.Attempt.operation | String operation final
+avatcado.Attempt.requestId | String requestId final
+avatcado.Attempt.status | int? status final
+avatcado.Attempt.willRetry | bool willRetry final
+avatcado.Avatcado | Avatcado class final
+avatcado.Avatcado.Avatcado.new | Avatcado({ required String apiKey, String baseUrl = _origin, Client? httpClient, Duration timeout = const Duration(seconds: 10), Duration totalTimeout = const Duration(seconds: 30), int maxRetries = 0, Duration maxRetryDelay = const Duration(seconds: 5), void onAttempt( Attempt )?, })
+avatcado.Avatcado.close | void close()
+avatcado.Avatcado.eori | Eori eori latefinal
+avatcado.Avatcado.maxRetries | int maxRetries final
+avatcado.Avatcado.maxRetryDelay | Duration maxRetryDelay final
+avatcado.Avatcado.onAttempt | void Function(Attempt)? onAttempt final
+avatcado.Avatcado.rates | Rates rates latefinal
+avatcado.Avatcado.timeout | Duration timeout final
+avatcado.Avatcado.totalTimeout | Duration totalTimeout final
+avatcado.Avatcado.vat | Vat vat latefinal
+avatcado.Avatcado.webhooks | Webhooks webhooks latefinal
+avatcado.AvatcadoException | AvatcadoException class final | Implemented types Exception
+avatcado.AvatcadoException.code | String code final
+avatcado.AvatcadoException.info | ErrorInfo? info final
+avatcado.AvatcadoException.kind | ErrorKind kind final
+avatcado.AvatcadoException.rateLimit | RateLimit rateLimit final
+avatcado.AvatcadoException.requestId | String? requestId final
+avatcado.AvatcadoException.retryable | bool retryable final
+avatcado.AvatcadoException.status | int? status final
+avatcado.AvatcadoException.toString | @override String toString() override
+avatcado.AvatcadoException.validationId | String? validationId final
+avatcado.BatchCompleted | BatchCompleted class final | Inheritance Object ApiModel WebhookEvent BatchCompleted
+avatcado.BatchCompleted.data | BatchEvent data final
+avatcado.BatchEvent | BatchEvent class final | Inheritance Object ApiModel BatchEvent
+avatcado.BatchEvent.batchId | String batchId final
+avatcado.BatchEvent.results | List<BatchItem> results final
+avatcado.BatchEvent.summary | BatchSummary summary final
+avatcado.BatchItem | BatchItem class sealed | Inheritance Object ApiModel BatchItem
+avatcado.BatchMeta | BatchMeta class final | Inheritance Object ApiModel BatchMeta
+avatcado.BatchMeta.mode | String? mode final
+avatcado.BatchMeta.requestDuration | Duration requestDuration final
+avatcado.BatchMeta.requestId | String requestId final
+avatcado.BatchSubmission | BatchSubmission class final | Inheritance Object ApiModel BatchSubmission
+avatcado.BatchSubmission.accepted | int accepted final
+avatcado.BatchSubmission.batchId | String? batchId final
+avatcado.BatchSubmission.rejected | List<RejectedItem> rejected final
+avatcado.BatchSubmission.status | String status final
+avatcado.BatchSubmission.total | int total final
+avatcado.BatchSummary | BatchSummary class final | Inheritance Object ApiModel BatchSummary
+avatcado.BatchSummary.failed | int failed final
+avatcado.BatchSummary.succeeded | int succeeded final
+avatcado.BatchSummary.total | int total final
+avatcado.CancelToken | CancelToken class final
+avatcado.CancelToken.CancelToken.new | CancelToken()
+avatcado.CancelToken.cancel | void cancel()
+avatcado.CancelToken.isCancelled | bool get isCancelled
+avatcado.CheckedItem | CheckedItem class final | Inheritance Object ApiModel BatchItem CheckedItem
+avatcado.CheckedItem.data | VatValidation data final
+avatcado.CheckedItem.meta | ItemMeta meta final
+avatcado.Company | Company class final | Inheritance Object ApiModel Company
+avatcado.Company.address | String? address final
+avatcado.Company.name | String name final
+avatcado.DeletedWebhook | DeletedWebhook class final | Inheritance Object ApiModel DeletedWebhook
+avatcado.DeletedWebhook.deleted | bool deleted final
+avatcado.DeliveryPage | DeliveryPage class final | Inheritance Object ApiModel DeliveryPage
+avatcado.DeliveryPage.deliveries | List<DeliverySummary> deliveries final
+avatcado.DeliveryPage.hasMore | bool hasMore final
+avatcado.DeliveryPage.nextCursor | String? get nextCursor
+avatcado.DeliveryStatus | DeliveryStatus enum | Inheritance Object Enum DeliveryStatus | success, failed
+avatcado.DeliveryStatus.values | List<DeliveryStatus> const values
+avatcado.DeliverySummary | DeliverySummary class base | Inheritance Object ApiModel DeliverySummary
+avatcado.DeliverySummary.attemptNumber | int attemptNumber final
+avatcado.DeliverySummary.createdAt | DateTime createdAt final
+avatcado.DeliverySummary.duration | Duration? duration final
+avatcado.DeliverySummary.eventType | String eventType final
+avatcado.DeliverySummary.id | String id final
+avatcado.DeliverySummary.responseStatus | int? responseStatus final
+avatcado.DeliverySummary.success | bool success final
+avatcado.DeliverySummary.url | String url final
+avatcado.Eori | Eori class final
+avatcado.Eori.validate | Future<ApiResponse<EoriValidation, EoriMeta>> validate( String number, { bool? cache, String? requestId, CancelToken? cancelToken, })
+avatcado.EoriMeta | EoriMeta class final | Inheritance Object ApiModel EoriMeta
+avatcado.EoriMeta.cached | bool cached final
+avatcado.EoriMeta.cachedAt | DateTime? cachedAt final
+avatcado.EoriMeta.mode | String? mode final
+avatcado.EoriMeta.requestDuration | Duration requestDuration final
+avatcado.EoriMeta.requestId | String requestId final
+avatcado.EoriMeta.source | String source final
+avatcado.EoriMeta.sourceStatus | SourceStatus sourceStatus final
+avatcado.EoriMeta.stale | bool stale final
+avatcado.EoriValidation | EoriValidation class final | Inheritance Object ApiModel EoriValidation
+avatcado.EoriValidation.company | Company? company final
+avatcado.EoriValidation.countryCode | String countryCode final
+avatcado.EoriValidation.eoriNumber | String eoriNumber final
+avatcado.EoriValidation.requestedAt | DateTime requestedAt final
+avatcado.EoriValidation.valid | bool valid final
+avatcado.ErrorInfo | ErrorInfo class final | Inheritance Object ApiModel ErrorInfo
+avatcado.ErrorInfo.code | String code final
+avatcado.ErrorInfo.details | List<FieldIssue>? details final
+avatcado.ErrorInfo.docsUrl | String? docsUrl final
+avatcado.ErrorInfo.eoriNumber | String? eoriNumber final
+avatcado.ErrorInfo.limit | int? limit final
+avatcado.ErrorInfo.message | String message final
+avatcado.ErrorInfo.plan | String? plan final
+avatcado.ErrorInfo.requesterVatNumber | String? requesterVatNumber final
+avatcado.ErrorInfo.resetsAt | DateTime? resetsAt final
+avatcado.ErrorInfo.upgradeUrl | String? upgradeUrl final
+avatcado.ErrorInfo.vatNumber | String? vatNumber final
+avatcado.ErrorKind | ErrorKind enum | Inheritance Object Enum ErrorKind | invalidArgument, invalidInput, unauthorized, forbidden, notFound, rateLimited, unavailable, network, timeout, cancelled, closed, invalidResponse, invalidWebhook, other
+avatcado.ErrorKind.values | List<ErrorKind> const values
+avatcado.FailedItem | FailedItem class final | Inheritance Object ApiModel BatchItem FailedItem
+avatcado.FailedItem.error | ItemError error final
+avatcado.FailedItem.meta | FailedMeta meta final
+avatcado.FailedMeta | FailedMeta class final | Inheritance Object ApiModel FailedMeta
+avatcado.FailedMeta.vatNumber | String vatNumber final
+avatcado.FieldIssue | FieldIssue class final | Inheritance Object ApiModel FieldIssue
+avatcado.FieldIssue.field | String field final
+avatcado.FieldIssue.message | String message final
+avatcado.ItemError | ItemError class final | Inheritance Object ApiModel ItemError
+avatcado.ItemError.code | String code final
+avatcado.ItemError.message | String message final
+avatcado.ItemError.vatNumber | String? vatNumber final
+avatcado.ItemMeta | ItemMeta class final | Inheritance Object ApiModel ItemMeta
+avatcado.ItemMeta.cached | bool? cached final
+avatcado.ItemMeta.cachedAt | DateTime? cachedAt final
+avatcado.ItemMeta.source | String? source final
+avatcado.ItemMeta.sourceStatus | SourceStatus? sourceStatus final
+avatcado.ItemMeta.stale | bool? stale final
+avatcado.JsonMap | JsonMap = Map<String, Object?>
+avatcado.OtherRate | OtherRate class final | Inheritance Object ApiModel OtherRate
+avatcado.OtherRate.rate | num rate final
+avatcado.OtherRate.type | String type final
+avatcado.RateLimit | RateLimit class final
+avatcado.RateLimit.burstLimit | int? burstLimit final
+avatcado.RateLimit.burstRemaining | int? burstRemaining final
+avatcado.RateLimit.limit | int? limit final
+avatcado.RateLimit.remaining | int? remaining final
+avatcado.RateLimit.reset | DateTime? reset final
+avatcado.RateLimit.retryAfter | Duration? retryAfter final
+avatcado.Rates | Rates class final
+avatcado.Rates.get | Future<ApiResponse<VatRates, RequestMeta>> get( String country, { String? requestId, CancelToken? cancelToken, })
+avatcado.Rates.list | Future<ApiResponse<List<VatRates>, RatesMeta>> list({ String? requestId, CancelToken? cancelToken, })
+avatcado.RatesMeta | RatesMeta class final | Inheritance Object ApiModel RatesMeta
+avatcado.RatesMeta.count | int count final
+avatcado.RatesMeta.requestId | String requestId final
+avatcado.RejectedItem | RejectedItem class final | Inheritance Object ApiModel RejectedItem
+avatcado.RejectedItem.error | ItemError error final
+avatcado.RejectedItem.vatNumber | String vatNumber final
+avatcado.RequestMeta | RequestMeta class final | Inheritance Object ApiModel RequestMeta
+avatcado.RequestMeta.requestId | String requestId final
+avatcado.SourceStatus | SourceStatus enum | Inheritance Object Enum SourceStatus | live, cached, unavailable, degraded, fallback, unknown
+avatcado.SourceStatus.values | List<SourceStatus> const values
+avatcado.Submission | Submission class final | Inheritance Object ApiModel Submission
+avatcado.Submission.requestId | String requestId final
+avatcado.Submission.status | String status final
+avatcado.Submission.vatNumber | String vatNumber final
+avatcado.TestEvent | TestEvent class final | Inheritance Object ApiModel TestEvent
+avatcado.TestEvent.message | String message final
+avatcado.UnknownEvent | UnknownEvent class final | Inheritance Object ApiModel WebhookEvent UnknownEvent
+avatcado.ValidationCompleted | ValidationCompleted class final | Inheritance Object ApiModel WebhookEvent ValidationCompleted
+avatcado.ValidationCompleted.data | VatValidation data final
+avatcado.ValidationCompleted.meta | ValidationEventMeta meta final
+avatcado.ValidationEventMeta | ValidationEventMeta class final | Inheritance Object ApiModel ValidationEventMeta
+avatcado.ValidationEventMeta.cached | bool cached final
+avatcado.ValidationEventMeta.cachedAt | DateTime? cachedAt final
+avatcado.ValidationEventMeta.requestId | String requestId final
+avatcado.ValidationEventMeta.source | String source final
+avatcado.ValidationEventMeta.sourceStatus | SourceStatus sourceStatus final
+avatcado.ValidationEventMeta.stale | bool stale final
+avatcado.ValidationFailed | ValidationFailed class final | Inheritance Object ApiModel WebhookEvent ValidationFailed
+avatcado.ValidationFailed.data | ValidationFailure data final
+avatcado.ValidationFailed.error | ItemError error final
+avatcado.ValidationFailed.meta | RequestMeta meta final
+avatcado.ValidationFailure | ValidationFailure class final | Inheritance Object ApiModel ValidationFailure
+avatcado.ValidationFailure.requesterVatNumber | String? requesterVatNumber final
+avatcado.ValidationFailure.vatNumber | String vatNumber final
+avatcado.Vat | Vat class final
+avatcado.Vat.submit | Future<ApiResponse<Submission, RequestMeta>> submit( String number, { String? requesterVatNumber, bool? cache, bool? fallback, String? requestId, CancelToken? cancelToken, })
+avatcado.Vat.submitBatch | Future<ApiResponse<BatchSubmission, RequestMeta>> submitBatch( Iterable<String> numbers, { String? requesterVatNumber, bool? cache, bool? fallback, String? requestId, CancelToken? cancelToken, })
+avatcado.Vat.validate | Future<ApiResponse<VatValidation, VatMeta>> validate( String number, { String? requesterVatNumber, bool? cache, bool? fallback, String? requestId, CancelToken? cancelToken, })
+avatcado.Vat.validateBatch | Future<ApiResponse<VatBatch, BatchMeta>> validateBatch( Iterable<String> numbers, { String? requesterVatNumber, bool? cache, bool? fallback, String? requestId, CancelToken? cancelToken, })
+avatcado.VatBatch | VatBatch class final | Inheritance Object ApiModel VatBatch
+avatcado.VatBatch.results | List<BatchItem> results final
+avatcado.VatBatch.summary | BatchSummary summary final
+avatcado.VatMeta | VatMeta class final | Inheritance Object ApiModel VatMeta
+avatcado.VatMeta.cached | bool cached final
+avatcado.VatMeta.cachedAt | DateTime? cachedAt final
+avatcado.VatMeta.mode | String? mode final
+avatcado.VatMeta.requestDuration | Duration requestDuration final
+avatcado.VatMeta.requestId | String requestId final
+avatcado.VatMeta.source | String source final
+avatcado.VatMeta.sourceStatus | SourceStatus sourceStatus final
+avatcado.VatMeta.stale | bool stale final
+avatcado.VatRates | VatRates class final | Inheritance Object ApiModel VatRates
+avatcado.VatRates.countryCode | String countryCode final
+avatcado.VatRates.countryName | String countryName final
+avatcado.VatRates.currency | String currency final
+avatcado.VatRates.otherRates | List<OtherRate> otherRates final
+avatcado.VatRates.standardRate | num standardRate final
+avatcado.VatRates.updatedAt | DateTime updatedAt final
+avatcado.VatValidation | VatValidation class final | Inheritance Object ApiModel VatValidation
+avatcado.VatValidation.company | Company? company final
+avatcado.VatValidation.consultationNumber | String? consultationNumber final
+avatcado.VatValidation.countryCode | String countryCode final
+avatcado.VatValidation.requestedAt | DateTime requestedAt final
+avatcado.VatValidation.valid | bool valid final
+avatcado.VatValidation.vatNumber | String vatNumber final
+avatcado.WebhookAttempt | WebhookAttempt class final | Inheritance Object ApiModel WebhookAttempt
+avatcado.WebhookAttempt.duration | Duration duration final
+avatcado.WebhookAttempt.statusCode | int? statusCode final
+avatcado.WebhookAttempt.success | bool success final
+avatcado.WebhookConfig | WebhookConfig class final | Inheritance Object ApiModel WebhookConfig
+avatcado.WebhookConfig.createdAt | DateTime createdAt final
+avatcado.WebhookConfig.enabled | bool enabled final
+avatcado.WebhookConfig.signingSecret | String signingSecret final
+avatcado.WebhookConfig.url | String url final
+avatcado.WebhookDelivery | WebhookDelivery class final | Inheritance Object ApiModel DeliverySummary WebhookDelivery
+avatcado.WebhookDelivery.requestHeaders | Map<String, String> requestHeaders final
+avatcado.WebhookDelivery.requestPayload | JsonMap requestPayload final
+avatcado.WebhookDelivery.responseBody | String? responseBody final
+avatcado.WebhookEvent | WebhookEvent class sealed | Inheritance Object ApiModel WebhookEvent
+avatcado.WebhookEvent.createdAt | DateTime createdAt final
+avatcado.WebhookEvent.event | String event final
+avatcado.WebhookEvent.jobId | String? get jobId
+avatcado.WebhookTest | WebhookTest class final | Inheritance Object ApiModel WebhookEvent WebhookTest
+avatcado.WebhookTest.data | TestEvent data final
+avatcado.WebhookVerifier | WebhookVerifier class final
+avatcado.WebhookVerifier.WebhookVerifier.new | WebhookVerifier( String signingSecret, { Duration tolerance = const Duration(minutes: 5), })
+avatcado.WebhookVerifier.tolerance | Duration tolerance final
+avatcado.WebhookVerifier.verify | WebhookEvent verify( List<int> body, Map<String, String> headers, { DateTime? now, })
+avatcado.WebhookVerifier.verifyHeaders | WebhookEvent verifyHeaders( List<int> body, Iterable<MapEntry<String, String>> headers, { DateTime? now, })
+avatcado.Webhooks | Webhooks class final
+avatcado.Webhooks.deleteConfig | Future<ApiResponse<DeletedWebhook, RequestMeta>> deleteConfig({ String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.getConfig | Future<ApiResponse<WebhookConfig, RequestMeta>> getConfig({ String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.getDelivery | Future<ApiResponse<WebhookDelivery, RequestMeta>> getDelivery( String id, { String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.listDeliveries | Future<ApiResponse<DeliveryPage, RequestMeta>> listDeliveries({ int? limit, String? cursor, DeliveryStatus? status, String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.putConfig | Future<ApiResponse<WebhookConfig, RequestMeta>> putConfig( String url, { bool? enabled, String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.replay | Future<ApiResponse<WebhookAttempt, RequestMeta>> replay( String id, { String? requestId, CancelToken? cancelToken, })
+avatcado.Webhooks.test | Future<ApiResponse<WebhookAttempt, RequestMeta>> test({ String? requestId, CancelToken? cancelToken, })
+testing | library
+testing.MockTransport | MockTransport class final | Inheritance Object BaseClient MockTransport
+testing.MockTransport.MockTransport.new | MockTransport( Iterable<Response> replies )
+testing.MockTransport.assertSatisfied | void assertSatisfied()
+testing.MockTransport.callCount | int get callCount
+testing.MockTransport.close | @override void close() override
+testing.MockTransport.failure | Response failure( int status, String code, { Map<String, String> headers = const {}, })
+testing.MockTransport.isClosed | bool get isClosed
+testing.MockTransport.isSatisfied | bool get isSatisfied
+testing.MockTransport.send | @override Future<StreamedResponse> send( BaseRequest request ) override
+testing.MockTransport.vat | Response vat( String number, bool valid )

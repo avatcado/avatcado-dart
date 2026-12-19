@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  minimum:
+    name: Dart 3.13.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: "3.13.0"
+      - name: Install locked dependencies and test
+        run: |
+          cp scripts/ci.lock pubspec.lock
+          dart pub get --enforce-lockfile --no-example
+          dart test --reporter expanded
+
+  verify:
+    name: Dart 3.14.4 and packaged consumer
+    runs-on: ubuntu-24.04
+    needs: minimum
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: "3.14.4"
+      - name: Check release gates
+        run: python3 -B scripts/test_gates.py
+      - name: Verify the package, its consumer and publication dry run
+        run: python3 -B scripts/verify.py --out "$RUNNER_TEMP/dist"
+      - name: Identify the verified distribution
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=("$RUNNER_TEMP"/dist/*.tar.gz)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" && ! -L "${files[0]}" ]]
+          file="${files[0]}"
+          name=$(basename "$file")
+          [[ "$name" =~ ^avatcado-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz$ ]]
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum "$file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-${{ github.sha }}-${{ steps.package.outputs.digest }}-${{ steps.package.outputs.file }}
+          path: ${{ runner.temp }}/dist/${{ steps.package.outputs.file }}
+          if-no-files-found: error
+          retention-days: 7
