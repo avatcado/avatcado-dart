@@ -2,7 +2,7 @@
 
 | Version | Dart SDK | Runtime | Dependencies |
 | --- | --- | --- | --- |
-| 0.1.0 candidate | 3.13 through 3.x | Server-side Dart VM, JIT or native executable | `http` 1.7 and `crypto` 3.0.8, within their current major versions |
+| 0.1.0 | 3.13 through 3.x | Server-side Dart VM, JIT or native executable | `http` 1.7 and `crypto` 3.0.8, within their current major versions |
 
 The default client uses `dart:io`. Run it on a server that can protect secrets. The [shop app](example/app.dart) illustrates the independent app side using only `package:http` and Dart core libraries. Distributed clients should communicate with their own authenticated server.
 

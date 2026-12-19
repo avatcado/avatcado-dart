@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
+
+## 0.1.0
 
 * Added async VAT, Australian GST, EORI, rate and webhook APIs with typed Futures.
 * Added raw-body HMAC verification, cancellation, bounded retries, structured errors and trace information.

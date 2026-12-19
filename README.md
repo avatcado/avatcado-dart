@@ -14,7 +14,7 @@ Validate VAT, Australian GST and EORI numbers, look up VAT rates, submit checks 
 
 ## Install
 
-Dart 3.13 or newer is required. Version 0.1.0 is a release candidate pending publication to pub.dev. From a checkout, run `dart pub get` and `dart run example/avatcado_example.dart`. Once released, add the package in your backend project.
+Dart 3.13 or newer is required. This guide covers 0.1.0. To run the example from source, use `dart pub get` and `dart run example/avatcado_example.dart`. To add the package to your backend project, run the following command.
 
 ```sh
 dart pub add avatcado
